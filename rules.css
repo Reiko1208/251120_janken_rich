@@ -1,0 +1,174 @@
+/* 全体レイアウト */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #ffffff;
+  color: #222;
+}
+/* 背景 */
+body {
+  background-image: url("img/background.png"); /* ←背景画像のパスに合わせて変更 */
+  background-size: cover;      /* 画面いっぱいに拡大・縮小 */
+  background-repeat: no-repeat; /* 画像の繰り返しを無効化 */
+  background-position: center;  /* 中央に配置 */
+  background-attachment: fixed; /* スクロールしても固定（好み） */
+}
+
+.gamemaster{
+    width: 300px;
+    height: auto;
+}
+
+/* ヘッダーのバナー */
+header {
+  text-align: center;
+  padding: 20px 10px 10px;
+}
+
+.banner {
+  max-width: 100%;
+  height: auto;
+}
+
+/* メインエリア */
+main {
+  max-width: 800px;
+  margin: 0 auto 40px;
+  padding: 0 16px 40px;
+}
+
+/* 大きいタイトル（HOW TO PLAY） */
+.title {
+  font-family: "Bangers", system-ui;
+  font-size: 40px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  margin: 10px 0 24px;
+  color: #111;
+  text-transform: uppercase;
+}
+
+/* 各セクションの箱 */
+.rule-box {
+  background: #fffdf5;
+  border: 2px solid #111;
+  border-radius: 12px;
+  padding: 18px 18px 16px;
+  margin-bottom: 16px;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* セクションの見出し */
+.rule-box h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 本文テキスト */
+.rule-box p {
+  margin: 4px 0;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.rule-box ul {
+  margin: 4px 0 0 18px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.rule-box li {
+  margin-bottom: 4px;
+}
+
+/* 「ゲームに戻る」ボタン */
+.btn {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 0 #444;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #444;
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #444;
+}
+
+/* スマホ対応 */
+@media (max-width: 600px) {
+  .title {
+    font-size: 32px;
+  }
+
+  .rule-box {
+    padding: 14px 14px 12px;
+  }
+
+  .rule-box h2 {
+    font-size: 18px;
+  }
+
+  .rule-box p,
+  .rule-box li {
+    font-size: 13px;
+  }
+}
+
+
+
+/* ========  START BUTTON (移動版) ======== */
+.start-btn {
+  display: inline-block;
+  margin: 10px auto 30px;
+  padding: 12px 28px;
+  background: #111;
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  border-radius: 999px;
+  text-decoration: none; /* ← 下線を消す！ */
+  box-shadow: 0 4px 0 #444;
+  transition: 0.1s ease;
+}
+
+.start-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(1px);
+  box-shadow: 0 3px 0 #444;
+}
+
+.start-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #444;
+}
+
+/* 中央揃え */
+main .start-btn {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 32px;
+}

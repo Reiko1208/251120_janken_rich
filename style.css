@@ -1,0 +1,301 @@
+
+body{
+  font-family: "Noto Sans JP", sans-serif;
+  text-align: center;
+}
+
+/* 背景 */
+body {
+  background-image: url("img/background.png"); /* ←背景画像のパスに合わせて変更 */
+  background-size: cover;      /* 画面いっぱいに拡大・縮小 */
+  background-repeat: no-repeat; /* 画像の繰り返しを無効化 */
+  background-position: center;  /* 中央に配置 */
+  background-attachment: fixed; /* スクロールしても固定（好み） */
+}
+
+.gamemaster{
+    width: 300px;
+    height: auto;
+}
+
+#container {
+  text-align: center;
+  margin: 20px 0;
+}
+#display {
+  display: flex;
+  font-size: 48px;
+  height: 200px;
+  justify-content: center;
+  align-items: center;
+}
+#buttons {
+  display: grid;
+  column-gap: 50px;
+  place-content: center;
+  grid-template-columns: repeat(3, 110px);
+}
+img[data-sign] {
+  width: 100px;
+  height: 100px;
+  opacity: 0.6;
+  border: 5px solid white;
+  border-radius: 50%;
+}
+img[data-sign].hold {
+  opacity: 1;
+  border-color: rgb(7, 7, 7);
+}
+img[data-sign]:hover {
+  opacity: 1;
+  cursor: pointer;
+}
+img[data-sign]:active {
+  position: relative;
+  top: 2px;
+}
+#result {
+  margin-top: 20px;
+  font-size: 24px;
+}
+.hidden {
+  display: none!important;
+}
+
+
+/* --- 札束アニメーション用 ここから --- */
+.money-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 9999;
+}
+.money {
+  position: absolute;
+  top: -10vh;
+  width: 150px;
+  height: 80px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.95;
+  animation: money-fall var(--dur, 1.8s) linear var(--delay, 0s) forwards;
+  transform: translate3d(var(--x, 0vw), -10vh, 0) rotate(var(--rot, 0deg));
+  will-change: transform, opacity;
+}
+@keyframes money-fall {
+  to {
+    transform: translate3d(var(--xEnd, 0vw), 110vh, 0)
+               rotate(calc(var(--rot, 0deg) + 360deg));
+    opacity: 0.7;
+  }
+}
+/* --- 札束アニメーション用 ここまで --- */
+
+#bank {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#bank img {
+  width: 60px;
+  height: auto;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+/* 勝利時のフェードイン演出 */
+#bank img.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+
+/* 札ライフ部分 */
+
+#life-container {
+  display: flex;
+  justify-content: center;     /* 真ん中に寄せる */
+  gap: 80px;                   /* YOU ⇄ MASTER の間の距離を好きに調整 */
+  align-items: center;
+  margin: 30px 0;
+}
+
+.life {
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  gap: 6px;
+  justify-content: center;     /* カード画像も中央寄せ */
+}
+
+.cards img {
+  width: 40px;
+  height: auto;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.cards img.lost {
+  opacity: 0.3;
+  transform: scale(0.8);
+}
+
+
+/* ゲーム終了オーバーレイ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  display: grid;
+  place-items: center;
+  z-index: 10001;
+}
+
+.overlay .panel {
+  background: #fff;
+  padding: 28px 32px;
+  border-radius: 16px;
+  text-align: center;
+  min-width: 260px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.25);
+}
+
+#gameover-title {
+  font-size: 26px;
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+
+#restart {
+  background: #111;
+  color: #fff;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#restart:hover {
+  filter: brightness(1.1);
+}
+
+
+/* START ボタン */
+
+#display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  /* CPU画像と文字を縦方向に並べたい場合は↓を付けてもOK
+  flex-direction: column;
+  */
+}
+
+#text {
+  font-family: "Bangers", "Noto Sans JP", system-ui, sans-serif;
+  font-size: 64px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #111;
+  text-shadow:
+    -3px 3px 0 #fff,           /* 白フチ */
+    -5px 5px 0 #111,           /* 黒い影で立体感 */
+    0 0 10px rgba(0, 0, 0, .25);
+  margin-left: 0;
+  animation: text-pop 0.6s ease-out;
+}
+
+/* ふわっと出てくるアニメーション */
+@keyframes text-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) translateY(10px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* 結果表示ロゴ */
+#text {
+  font-family: "Bangers", sans-serif;
+  font-size: 70px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0;
+  animation: result-pop 0.5s ease-out;
+}
+
+/* 色バリエーション */
+.result-victory {
+  color: #ff2b2b; /* レッドで勝ちっぽい */
+  text-shadow: 
+    -4px 4px 0 #fff,
+    -6px 6px 0 #000;
+}
+
+.result-defeated {
+  color: #0073ff; /* ひんやりブルー */
+  text-shadow:
+    -4px 4px 0 #fff,
+    -6px 6px 0 #000;
+}
+
+.result-standoff {
+  color: #ff9800; /* オレンジで中間 */
+  text-shadow:
+    -4px 4px 0 #fff,
+    -6px 6px 0 #000;
+}
+
+/* ロゴふわっとアニメ */
+@keyframes result-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* ゲーム部分の枠 */
+/* ページ全体の背景は今まで通り */
+body {
+  /* ここは今設定している背景のCSSのままでOK */
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+}
+
+/* ゲームマスター画像を中央に */
+.gamemaster {
+  display: block;
+  margin: 32px auto 16px;
+}
+
+/* 枠全体を真ん中に */
+.game-wrapper {
+  max-width: 900px;      /* 枠の横幅（好みで調整） */
+  margin: 0 auto 40px;   /* 画面中央に配置 */
+}
+
+/* あなたの指定どおりの枠デザイン */
+.rule-box {
+  background: #fffdf5;
+  border: 2px solid #111;
+  border-radius: 12px;
+  padding: 5px 24px 20px;
+  margin-bottom: 16px;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.15);
+}
