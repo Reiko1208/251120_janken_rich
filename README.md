@@ -6,6 +6,7 @@
 ライフがなくなった方が負け
 
 ## ③アプリのデプロイURL
+https://reiko1208.github.io/251120_janken_rich/
 
 ## ④アプリのログイン用IDまたはPassword（ある場合）
 なし
