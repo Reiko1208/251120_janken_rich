@@ -1,64 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>じゃんけんゲーム</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Play</title>
+  <link rel="stylesheet" href="rules.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
 </head>
 <body>
+    
 
-<img class="gamemaster" src="img/gamemaster.png" alt="">
+    <!-- ヘッダー（アメコミ風バナー画像） -->
+  <header>
+   <img class="gamemaster" src="img/gamemaster.png" alt="">
+  </header>
 
-<div class="game-wrapper">
-  <div class="rule-box">
 
-<div id="life-container">
-  <div class="life player-life">
-    <p>YOU</p>
-    <div id="player-cards" class="cards"></div>
-  </div>
-  <div class="life master-life">
-    <p>GAME MASTER</p>
-    <div id="master-cards" class="cards"></div>
-  </div>
-</div>
 
-<div id="container">
-  <div id="display">
-    <img src="" width="150" id="cpu" class="hidden">
-    <span id="text">START</span>
-  </div>
-  <div id="buttons">
-    <img src="img/r.png" data-sign="r">
-    <img src="img/s.png" data-sign="s">
-    <img src="img/p.png" data-sign="p">
-  </div>
-  <div id="result"></div>
-</div>
- </div>
-</div>
 
-<div id="gameover" class="overlay hidden">
-  <div class="panel">
-    <div id="gameover-title"></div>
-    <button id="restart">RESTART</button>
-  </div>
-</div>
+  <main>
+    <h1 class="title">HOW TO PLAY</h1>
 
-<!-- jQueryが先 -->
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <section class="rule-box">
+      <h2>🎮 ゲームの目的</h2>
+      <p>GAME MASTER とじゃんけんで戦い、相手の札を 0 にすれば勝利です！</p>
+    </section>
 
-<!-- test.jp -->
+    <section class="rule-box">
+      <h2>🪙 ライフ（札）について</h2>
+      <ul>
+        <li>プレイヤーとマスターは札を 5 枚ずつ持っています</li>
+        <li>勝つと相手の札が 1 枚減ります</li>
+        <li>負けると自分の札が 1 枚減ります</li>
+        <li>札が 0 枚になった方が負けです</li>
+      </ul>
+    </section>
 
-<script src="js/test.js"></script>
+     <a href="game.html" class="start-btn">GAME START</a>
 
+
+  </main>
+
+
+
+
+
+
+    
 </body>
 </html>
